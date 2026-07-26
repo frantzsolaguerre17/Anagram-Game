@@ -1,0 +1,620 @@
+[
+  {
+    "letters": "TROU",
+    "answer": "TOUR",
+    "definition": "Cavité creuse, ou construction élevée et étroite.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "AMIS",
+    "answer": "MAIS",
+    "definition": "Conjonction marquant une opposition.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "SOIR",
+    "answer": "ROIS",
+    "definition": "Pluriel de roi, souverain d'un royaume.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "ANGE",
+    "answer": "NAGE",
+    "definition": "Action de se déplacer dans l'eau.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "LIER",
+    "answer": "LIRE",
+    "definition": "Parcourir un texte des yeux pour le comprendre.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "LIME",
+    "answer": "MIEL",
+    "definition": "Substance sucrée produite par les abeilles.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "OSER",
+    "answer": "ROSE",
+    "definition": "Fleur du rosier, symbole de l'amour.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "LOIN",
+    "answer": "LION",
+    "definition": "Grand félin surnommé roi des animaux.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "AUBE",
+    "answer": "BEAU",
+    "definition": "Qui plaît par son apparence agréable.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "RAGE",
+    "answer": "GARE",
+    "definition": "Lieu d'arrêt et de départ des trains.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "SAC",
+    "answer": "CAS",
+    "definition": "Situation ou circonstance particulière.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "TE",
+    "answer": "ET",
+    "definition": "Conjonction de coordination reliant deux éléments.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "SEL",
+    "answer": "LES",
+    "definition": "Article défini pluriel.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "NOS",
+    "answer": "SON",
+    "definition": "Adjectif possessif, ou onde perçue par l'oreille.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "PORT",
+    "answer": "TROP",
+    "definition": "Adverbe marquant l'excès.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "MON",
+    "answer": "NOM",
+    "definition": "Mot qui désigne une personne ou une chose.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "SEC",
+    "answer": "CES",
+    "definition": "Adjectif démonstratif pluriel.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "AMI",
+    "answer": "MAI",
+    "definition": "Cinquième mois de l'année.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "AMIE",
+    "answer": "AIME",
+    "definition": "Verbe aimer conjugué à la 3e personne du singulier.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "FOIS",
+    "answer": "SOIF",
+    "definition": "Besoin ou envie de boire.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "DIRE",
+    "answer": "RIDE",
+    "definition": "Petit pli de la peau dû à l'âge.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "PAR",
+    "answer": "RAP",
+    "definition": "Style musical rythmé et parlé.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "PAIR",
+    "answer": "PARI",
+    "definition": "Engagement pris sur l'issue incertaine d'un événement.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "AISE",
+    "answer": "ASIE",
+    "definition": "Le plus grand continent du monde.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "PURE",
+    "answer": "PEUR",
+    "definition": "Sensation d'angoisse face à un danger.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "COURSE",
+    "answer": "SOURCE",
+    "definition": "Endroit d'où jaillit une eau, ou origine d'une chose.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "BARRE",
+    "answer": "ARBRE",
+    "definition": "Végétal à tronc ligneux et branches.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "LOUPE",
+    "answer": "POULE",
+    "definition": "Femelle du coq, élevée pour ses œufs.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "POTS",
+    "answer": "STOP",
+    "definition": "Panneau indiquant qu'il faut s'arrêter.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "AMER",
+    "answer": "ARME",
+    "definition": "Objet destiné à attaquer ou à se défendre.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "CERTAIN",
+    "answer": "CRAINTE",
+    "definition": "Sentiment de peur face à un danger.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "TENTER",
+    "answer": "TRENTE",
+    "definition": "Nombre entre vingt-neuf et trente et un.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "CHIEN",
+    "answer": "NICHE",
+    "definition": "Petit abri destiné à un chien.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "GARDE",
+    "answer": "GRADE",
+    "definition": "Échelon hiérarchique, notamment militaire.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "IMAGE",
+    "answer": "MAGIE",
+    "definition": "Art de produire des effets d'illusion.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "MARIE",
+    "answer": "AIMER",
+    "definition": "Éprouver de l'affection ou de l'amour pour quelqu'un.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "MAIRE",
+    "answer": "AIMER",
+    "definition": "Éprouver de l'affection ou de l'amour pour quelqu'un.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "CRIME",
+    "answer": "MERCI",
+    "definition": "Mot que l'on dit pour exprimer sa gratitude.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "TRACE",
+    "answer": "CARTE",
+    "definition": "Document représentant un territoire, ou petit rectangle cartonné.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "CRIER",
+    "answer": "CIRER",
+    "definition": "Faire briller avec de la cire.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "PLIER",
+    "answer": "PILER",
+    "definition": "Réduire en poudre en écrasant.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "MAISON",
+    "answer": "AIMONS",
+    "definition": "Verbe aimer conjugué à la 1re personne du pluriel.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "POUCE",
+    "answer": "COUPE",
+    "definition": "Récipient pour boire, ou action de tailler.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "ROUE",
+    "answer": "EURO",
+    "definition": "Monnaie utilisée dans plusieurs pays d'Europe.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "RELATION",
+    "answer": "ORIENTAL",
+    "definition": "Qui appartient à l'Orient, à l'est.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "CHANTER",
+    "answer": "TRANCHE",
+    "definition": "Morceau coupé finement dans un aliment.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "RÉACTION",
+    "answer": "CRÉATION",
+    "definition": "Action de créer quelque chose de nouveau.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "TENTATION",
+    "answer": "ATTENTION",
+    "definition": "Action de porter son esprit sur quelque chose.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "IMAGINER",
+    "answer": "MIGRAINE",
+    "definition": "Douleur intense et localisée de la tête.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "CONVERSATION",
+    "answer": "CONSERVATION",
+    "definition": "Action de garder en bon état dans le temps.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "VOISIN",
+    "answer": "VISION",
+    "definition": "Faculté de voir, ou façon de percevoir les choses.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "SERPENT",
+    "answer": "PRESENT",
+    "definition": "Qui existe au moment où l'on parle, ou cadeau.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "SANGLIER",
+    "answer": "SIGNALER",
+    "definition": "Faire connaître quelque chose par un signe.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "ASPIRINE",
+    "answer": "PARISIEN",
+    "definition": "Habitant de la ville de Paris.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "AGRICULTEUR",
+    "answer": "AGRICULTURE",
+    "definition": "Activité de culture de la terre et d'élevage.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "LIMACE",
+    "answer": "MALICE",
+    "definition": "Attitude espiègle et rusée.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "ARGENT",
+    "answer": "GERANT",
+    "definition": "Personne qui dirige un commerce ou une affaire.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "CADRAN",
+    "answer": "CANARD",
+    "definition": "Oiseau aquatique au bec plat.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "RIEN",
+    "answer": "REIN",
+    "definition": "Organe qui filtre le sang et produit l'urine.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "MARCHER",
+    "answer": "CHARMER",
+    "definition": "Séduire ou plaire fortement à quelqu'un.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "AVENIR",
+    "answer": "NAVIRE",
+    "definition": "Grand bateau destiné à naviguer en mer.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "TISANE",
+    "answer": "SAINTE",
+    "definition": "Femme reconnue pour sa vertu religieuse.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "MIENNE",
+    "answer": "ENNEMI",
+    "definition": "Personne qui cherche à nuire à une autre.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "BETON",
+    "answer": "BONTE",
+    "definition": "Qualité de celui qui est bon et bienveillant.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "CLAQUE",
+    "answer": "CALQUE",
+    "definition": "Copie fidèle obtenue par transparence.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "TROUPE",
+    "answer": "POUTRE",
+    "definition": "Pièce de bois ou de métal soutenant une structure.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "CRAIE",
+    "answer": "ACIER",
+    "definition": "Alliage de fer et de carbone, très résistant.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "EMPIRER",
+    "answer": "PREMIER",
+    "definition": "Qui vient en tête, avant tous les autres.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "ROBINET",
+    "answer": "OBTENIR",
+    "definition": "Réussir à avoir quelque chose.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "ESPRIT",
+    "answer": "PISTER",
+    "definition": "Suivre la trace de quelqu'un ou de quelque chose.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "PORTE",
+    "answer": "OPTER",
+    "definition": "Faire un choix entre plusieurs possibilités.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "TERMINALE",
+    "answer": "ALIMENTER",
+    "definition": "Fournir ce qui est nécessaire à quelque chose.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "HARPE",
+    "answer": "PHARE",
+    "definition": "Tour lumineuse guidant les navires la nuit.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "GRANIT",
+    "answer": "GRATIN",
+    "definition": "Plat cuit au four avec une croûte dorée.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "GRANGE",
+    "answer": "GAGNER",
+    "definition": "Obtenir la victoire ou un gain.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "TRAQUE",
+    "answer": "QUATRE",
+    "definition": "Nombre entre trois et cinq.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "PAUVRE",
+    "answer": "VAPEUR",
+    "definition": "Eau à l'état gazeux, sous l'effet de la chaleur.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "ORGUE",
+    "answer": "ROUGE",
+    "definition": "Couleur du sang, entre l'orange et le violet.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "DICTER",
+    "answer": "DIRECT",
+    "definition": "Qui va droit au but, sans détour.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "CROISER",
+    "answer": "SORCIER",
+    "definition": "Personne pratiquant la magie noire.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "LECTEUR",
+    "answer": "LECTURE",
+    "definition": "Action de lire un texte.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "LEQUEL",
+    "answer": "QUELLE",
+    "definition": "Adjectif interrogatif féminin.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "SUJET",
+    "answer": "JUSTE",
+    "definition": "Qui est conforme à l'équité ou à la raison.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "LAIE",
+    "answer": "AILE",
+    "definition": "Membre permettant à un oiseau de voler.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "FIENTE",
+    "answer": "FEINTE",
+    "definition": "Mouvement destiné à tromper l'adversaire.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "SENAT",
+    "answer": "SANTE",
+    "definition": "État général du corps et de l'esprit.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "URINE",
+    "answer": "RUINE",
+    "definition": "Ce qui reste d'un bâtiment détruit.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "SUCER",
+    "answer": "SUCRE",
+    "definition": "Substance sucrée extraite de la canne ou de la betterave.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "DRAGUER",
+    "answer": "GRADUER",
+    "definition": "Diviser en degrés régulièrement espacés.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "MANIOC",
+    "answer": "CAMION",
+    "definition": "Grand véhicule servant au transport de marchandises.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "POSER",
+    "answer": "REPOS",
+    "definition": "État de calme après un effort.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "ORANGE",
+    "answer": "ORGANE",
+    "definition": "Partie du corps ayant une fonction précise.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "JEUNE",
+    "answer": "ENJEU",
+    "definition": "Ce que l'on risque de gagner ou de perdre.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "BAGARRE",
+    "answer": "BARRAGE",
+    "definition": "Construction retenant l'eau d'un cours d'eau.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "CAUSE",
+    "answer": "SAUCE",
+    "definition": "Préparation liquide accompagnant un plat.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "CONCRET",
+    "answer": "CONCERT",
+    "definition": "Spectacle musical donné devant un public.",
+    "difficulty": "difficile"
+  },
+  {
+    "letters": "SIEN",
+    "answer": "SEIN",
+    "definition": "Partie du buste de la femme, ou terme désignant l'intérieur d'un groupe.",
+    "difficulty": "facile"
+  },
+  {
+    "letters": "DEPART",
+    "answer": "PETARD",
+    "definition": "Petit engin explosif utilisé pour faire du bruit.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "VERSER",
+    "answer": "REVERS",
+    "definition": "Côté opposé, ou échec inattendu.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "SAVEUR",
+    "answer": "SAUVER",
+    "definition": "Tirer quelqu'un ou quelque chose d'un danger.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "CLOUER",
+    "answer": "COULER",
+    "definition": "Se déplacer comme un liquide, ou aller au fond de l'eau.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "DIRIGE",
+    "answer": "RIGIDE",
+    "definition": "Qui manque de souplesse, difficile à plier.",
+    "difficulty": "moyen"
+  },
+  {
+    "letters": "ROND",
+    "answer": "NORD",
+    "definition": "Point cardinal opposé au sud.",
+    "difficulty": "facile"
+  }
+]

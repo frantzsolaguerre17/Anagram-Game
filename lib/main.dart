@@ -1,25 +1,75 @@
-import 'package:anagrgame/views/main_page.dart';
+import 'package:anagrgame/data/seed_words.dart';
+import 'package:anagrgame/models/player_model.dart';
+import 'package:anagrgame/models/word_model.dart';
+import 'package:anagrgame/views/game_screen.dart';
+import 'package:anagrgame/views/home.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
-import 'package:flutter/services.dart'; // for simple sound feedback
+import 'package:flutter/services.dart';
+import 'package:hive/hive.dart';
+import 'package:hive_flutter/adapters.dart';
 
-void main() {
+Future<void> main() async {
+
+  //nitialiser Flutter
+  WidgetsFlutterBinding.ensureInitialized();
+
+  //Démarrer Hive, Cela crée l'environnement Hive.
+  //Sans ça, Hive ne fonctionne pas
+  await Hive.initFlutter();
+
+  Hive.registerAdapter(
+   WordModelAdapter()
+  );
+
+  Hive.registerAdapter(
+    PlayerModelAdapter()
+  );
+
+  await Hive.openBox<WordModel>("words_box");
+  await Hive.openBox<WordModel>("player_box");
+
+  await seedWordsIfEmpty();
+
   runApp(const AnagGameApp());
 }
 
+
 class AnagGameApp extends StatelessWidget {
+
   const AnagGameApp({super.key});
+
 
   @override
   Widget build(BuildContext context) {
+
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'AnagGame',
-      theme: ThemeData.dark().copyWith(
-        primaryColor: Colors.orange,
-        scaffoldBackgroundColor: const Color(0xFF121212),
-      ),
-      home: const GameScreen(),
+
+      debugShowCheckedModeBanner:false,
+
+      title:"AnagGame",
+
+
+      theme:ThemeData.dark(),
+
+      home: HomeScreen(),
+
+      initialRoute:"/",
+
+
+     /* routes:{
+
+        "/":
+            (context)=>const HomeScreen(),
+
+        "/game":
+            (context)=>const GameScreen(),
+
+      },*/
+
     );
+
+
   }
+
 }
