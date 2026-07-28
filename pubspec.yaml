@@ -58,7 +58,7 @@ flutter:
 
   assets:
     - assets/words.json
-   # - assets/sounds/
+    - assets/sounds/
 
 
   # The following line ensures that the Material Icons font is

@@ -1,10 +1,33 @@
+import 'package:anagrgame/models/player_model.dart';
+import 'package:anagrgame/services/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:anagrgame/views/game_screen.dart';
+import 'package:hive/hive.dart';
 
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
 
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+
+}
+
+
+class _HomeScreenState extends State<HomeScreen> {
+
+  final player = Hive.box<PlayerModel>("player_box",).getAt(0)!;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Musique de l'écran d'accueil
+    AudioService.playHomeMusic();
+
+  }
+
 
 
   @override
@@ -13,566 +36,564 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
 
-      backgroundColor: const Color(0xFF080808),
+        backgroundColor: const Color(0xFF080808),
 
 
-      body: Container(
+        body: Container(
 
         decoration: const BoxDecoration(
 
-          gradient: LinearGradient(
+        gradient: LinearGradient(
 
-            colors: [
+        colors: [
 
-              Color(0xFF080808),
-              Color(0xFF1A1A1A),
+        Color(0xFF080808),
+    Color(0xFF1A1A1A),
 
-            ],
+    ],
 
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
 
-          ),
+    ),
 
-        ),
+    ),
 
 
-        child: SafeArea(
+    child: SafeArea(
 
-          child: Padding(
+    child: Padding(
 
-            padding: const EdgeInsets.all(20),
+    padding: const EdgeInsets.all(20),
 
 
-            child: Column(
+    child: Column(
 
-              children: [
+    children: [
 
 
-                // HEADER JOUEUR
+    // HEADER JOUEUR
 
-                Row(
+    Row(
 
-                  mainAxisAlignment:
-                  MainAxisAlignment.spaceBetween,
+    mainAxisAlignment:
+    MainAxisAlignment.spaceBetween,
 
 
-                  children: [
+    children: [
 
 
-                    profileCard(),
+    profileCard(),
 
 
-                    coinCard(),
+    coinCard(),
 
 
-                  ],
+    ],
 
-                ),
+    ),
 
 
 
-                const SizedBox(height:35),
+    const SizedBox(height:35),
 
 
 
-                // LOGO
+    // LOGO
 
 
-                Container(
+    Container(
 
-                  padding:
-                  const EdgeInsets.all(25),
+    padding:
+    const EdgeInsets.all(25),
 
 
-                  decoration: BoxDecoration(
+    decoration: BoxDecoration(
 
-                    shape: BoxShape.circle,
+    shape: BoxShape.circle,
 
 
-                    gradient:
-                    const LinearGradient(
+    gradient:
+    const LinearGradient(
 
-                      colors: [
+    colors: [
 
-                        Colors.orange,
-                        Colors.deepOrange,
+    Colors.orange,
+    Colors.deepOrange,
 
-                      ],
+    ],
 
-                    ),
+    ),
 
 
-                    boxShadow: [
+    boxShadow: [
 
-                      BoxShadow(
+    BoxShadow(
 
-                        color:
-                        Colors.orange.withOpacity(0.5),
+    color:
+    Colors.orange.withOpacity(0.5),
 
-                        blurRadius:35,
+    blurRadius:35,
 
-                        spreadRadius:5,
+    spreadRadius:5,
 
-                      )
+    )
 
-                    ],
+    ],
 
 
-                  ),
+    ),
 
 
-                  child: const Icon(
+    child: const Icon(
 
-                    Icons.extension,
+    Icons.extension,
 
-                    size:80,
+    size:80,
 
-                    color:Colors.black,
+    color:Colors.black,
 
-                  ),
+    ),
 
+    ),
 
-                ),
 
 
+    const SizedBox(height:20),
 
-                const SizedBox(height:20),
 
 
+    const Text(
 
-                const Text(
+    "ANAGGAME",
 
-                  "ANAGGAME",
+    style: TextStyle(
 
-                  style: TextStyle(
+    color:Colors.orange,
 
-                    color:Colors.orange,
+    fontSize:42,
 
-                    fontSize:42,
+    fontWeight:FontWeight.w900,
 
-                    fontWeight:FontWeight.w900,
+    letterSpacing:3,
 
-                    letterSpacing:3,
+    ),
 
-                  ),
+    ),
 
-                ),
 
 
+    const SizedBox(height:8),
 
-                const SizedBox(height:8),
 
 
+    const Text(
 
-                const Text(
+    "Mélange les lettres\ntrouve le mot",
 
-                  "Mélange les lettres\ntrouve le mot",
+    textAlign:TextAlign.center,
 
-                  textAlign:TextAlign.center,
+    style:TextStyle(
 
-                  style:TextStyle(
+    color:Colors.white70,
 
-                    color:Colors.white70,
+    fontSize:17,
 
-                    fontSize:17,
+    ),
 
-                  ),
+    ),
 
-                ),
 
 
+    const SizedBox(height:35),
 
-                const SizedBox(height:35),
 
 
+    // PROGRESSION
 
-                // PROGRESSION
 
+    Container(
 
-                Container(
+    padding:
+    const EdgeInsets.all(20),
 
-                  padding:
-                  const EdgeInsets.all(20),
 
+    decoration: BoxDecoration(
 
-                  decoration: BoxDecoration(
+    color:
+    Colors.white.withOpacity(0.05),
 
-                    color:
-                    Colors.white.withOpacity(0.05),
 
+    borderRadius:
+    BorderRadius.circular(20),
 
-                    borderRadius:
-                    BorderRadius.circular(20),
 
+    border: Border.all(
 
-                    border: Border.all(
+    color:
+    Colors.orange.withOpacity(0.3),
 
-                      color:
-                      Colors.orange.withOpacity(0.3),
+    ),
 
-                    ),
+    ),
 
-                  ),
 
+    child: Column(
 
-                  child: Column(
+    crossAxisAlignment:
+    CrossAxisAlignment.start,
 
-                    crossAxisAlignment:
-                    CrossAxisAlignment.start,
 
+    children: [
 
-                    children: [
 
+    const Text(
 
-                      const Text(
+    "Niveau actuel",
 
-                        "Niveau actuel",
+    style:TextStyle(
 
-                        style:TextStyle(
+    color:
+    Colors.white70,
 
-                          color:
-                          Colors.white70,
+    ),
 
-                        ),
+    ),
 
-                      ),
 
+    const SizedBox(height:8),
 
-                      const SizedBox(height:8),
 
+    const Text(
 
-                      const Text(
+    "Niveau 1",
 
-                        "Niveau 1",
+    style:TextStyle(
 
-                        style:TextStyle(
+    color:Colors.orange,
 
-                          color:Colors.orange,
+    fontSize:24,
 
-                          fontSize:24,
+    fontWeight:
+    FontWeight.bold,
 
-                          fontWeight:
-                          FontWeight.bold,
+    ),
 
-                        ),
+    ),
 
-                      ),
 
 
+    const SizedBox(height:15),
 
-                      const SizedBox(height:15),
 
 
+    ClipRRect(
 
-                      ClipRRect(
+    borderRadius:
+    BorderRadius.circular(20),
 
-                        borderRadius:
-                        BorderRadius.circular(20),
 
+    child:
+    LinearProgressIndicator(
 
-                        child:
-                        LinearProgressIndicator(
+    value:0.05,
 
-                          value:0.05,
 
+    minHeight:10,
 
-                          minHeight:10,
 
+    backgroundColor:
+    Colors.black,
 
-                          backgroundColor:
-                          Colors.black,
 
+    color:
+    Colors.orange,
 
-                          color:
-                          Colors.orange,
+    ),
 
-                        ),
+    ),
 
-                      ),
 
 
+    const SizedBox(height:8),
 
-                      const SizedBox(height:8),
 
 
+    const Text(
 
-                      const Text(
+    "5% terminé",
 
-                        "5% terminé",
+    style:TextStyle(
 
-                        style:TextStyle(
+    color:
+    Colors.white54,
 
-                          color:
-                          Colors.white54,
+    ),
 
-                        ),
+    )
 
-                      )
 
+    ],
 
-                    ],
 
+    ),
 
-                  ),
 
+    ),
 
-                ),
 
 
+    const SizedBox(height:25),
 
-                const SizedBox(height:25),
+    // STATISTIQUES
 
 
+    Row(
 
-                // STATISTIQUES
+    children: [
 
 
-                Row(
+    Expanded(
 
-                  children: [
+    child:
+    statCard(
 
+    "⭐",
 
-                    Expanded(
+    "Meilleur Score",
 
-                      child:
-                      statCard(
+    "0",
 
-                        "⭐",
+    ),
 
-                        "Meilleur Score",
+    ),
 
-                        "0",
 
-                      ),
+    const SizedBox(width:15),
 
-                    ),
 
+    Expanded(
 
-                    const SizedBox(width:15),
+    child:
+    statCard(
 
+    "🏆",
 
-                    Expanded(
+    "Dernier Score",
 
-                      child:
-                      statCard(
+    "0",
 
-                        "🏆",
+    ),
 
-                        "Dernier Score",
+    ),
 
-                        "0",
 
-                      ),
+    ],
 
-                    ),
+    ),
 
 
-                  ],
 
-                ),
+    const Spacer(),
 
 
 
-                const Spacer(),
+// BOUTON JOUER
 
 
+    GestureDetector(
 
-                // BOUTON JOUER
+    onTap:(){
 
 
-                GestureDetector(
+    // Change la musique avant d'aller au jeu
+    AudioService.playGameMusic();
 
-                  onTap:(){
 
+    Navigator.push(
 
-                    Navigator.push(
+    context,
 
-                      context,
+    MaterialPageRoute(
 
-                      MaterialPageRoute(
+    builder:(context)
+    => const GameScreen(),
 
-                        builder:(context)
-                        => const GameScreen(),
-
-                      ),
-
-                    );
-
-
-                  },
-
-
-                  child: Container(
-
-                    width:
-                    double.infinity,
-
-
-                    padding:
-                    const EdgeInsets.symmetric(
-                        vertical:20
-                    ),
-
-
-                    decoration:
-                    BoxDecoration(
-
-
-                      gradient:
-                      const LinearGradient(
-
-                        colors:[
-
-                          Colors.orange,
-
-                          Colors.amber,
-
-                        ],
-
-                      ),
-
-
-                      borderRadius:
-                      BorderRadius.circular(25),
-
-
-                      boxShadow:[
-
-                        BoxShadow(
-
-                          color:
-                          Colors.orange.withOpacity(0.5),
-
-                          blurRadius:25,
-
-                          offset:
-                          const Offset(0,10),
-
-                        )
-
-                      ],
-
-                    ),
-
-
-                    child:
-                    const Row(
-
-                      mainAxisAlignment:
-                      MainAxisAlignment.center,
-
-
-                      children:[
-
-
-                        Icon(
-
-                          Icons.play_arrow,
-
-                          size:35,
-
-                          color:
-                          Colors.black,
-
-                        ),
-
-
-                        SizedBox(width:10),
-
-
-                        Text(
-
-                          "COMMENCER",
-
-                          style:TextStyle(
-
-                            color:
-                            Colors.black,
-
-                            fontSize:22,
-
-                            fontWeight:
-                            FontWeight.bold,
-
-                          ),
-
-                        )
-
-
-                      ],
-
-                    ),
-
-
-                  ),
-
-
-                ),
-
-
-
-                const SizedBox(height:20),
-
-
-
-                // MENU
-
-
-                Row(
-
-                  children:[
-
-
-                    Expanded(
-
-                      child:
-                      menuButton(
-
-                        Icons.layers,
-
-                        "Niveaux",
-
-                      ),
-
-                    ),
-
-
-                    const SizedBox(width:15),
-
-
-                    Expanded(
-
-                      child:
-                      menuButton(
-
-                        Icons.settings,
-
-                        "Options",
-
-                      ),
-
-                    ),
-
-
-                  ],
-
-                ),
-
-
-              ],
-
-
-            ),
-
-          ),
-
-        ),
-
-      ),
+    ),
 
     );
 
+
+    },
+
+
+    child: Container(
+
+    width:
+    double.infinity,
+
+
+    padding:
+    const EdgeInsets.symmetric(
+    vertical:20
+    ),
+
+
+    decoration:
+    BoxDecoration(
+
+
+    gradient:
+    const LinearGradient(
+
+    colors:[
+
+    Colors.orange,
+
+    Colors.amber,
+
+    ],
+
+    ),
+
+
+    borderRadius:
+    BorderRadius.circular(25),
+
+
+    boxShadow:[
+
+    BoxShadow(
+
+    color:
+    Colors.orange.withOpacity(0.5),
+
+    blurRadius:25,
+
+    offset:
+    const Offset(0,10),
+
+    )
+
+    ],
+
+
+    ),
+
+
+    child:
+    const Row(
+
+    mainAxisAlignment:
+    MainAxisAlignment.center,
+
+
+    children:[
+
+
+    Icon(
+
+    Icons.play_arrow,
+
+    size:35,
+
+    color:
+    Colors.black,
+
+    ),
+
+
+    SizedBox(width:10),
+
+
+    Text(
+
+    "COMMENCER",
+
+    style:TextStyle(
+
+    color:
+    Colors.black,
+
+    fontSize:22,
+
+    fontWeight:
+    FontWeight.bold,
+
+    ),
+
+    )
+
+
+    ],
+
+    ),
+
+
+    ),
+
+
+    ),
+
+
+
+    const SizedBox(height:20),
+
+
+
+// MENU
+
+
+    Row(
+
+    children:[
+
+
+    Expanded(
+
+    child:
+    menuButton(
+
+    Icons.layers,
+
+    "Niveaux",
+
+    ),
+
+    ),
+
+
+    const SizedBox(width:15),
+
+
+    Expanded(
+
+    child:
+    menuButton(
+
+    Icons.settings,
+
+    "Options",
+
+    ),
+
+    ),
+
+
+    ],
+
+    ),
+
+
+    ],
+    )
+
+    ),
+
+    )
+
+    )
+    );
 
   }
 
@@ -600,7 +621,7 @@ class HomeScreen extends StatelessWidget {
 
 
       child:
-      const Row(
+       Row(
 
         children:[
 
@@ -609,11 +630,13 @@ class HomeScreen extends StatelessWidget {
               color:Colors.orange
           ),
 
+
           SizedBox(width:8),
+
 
           Text(
 
-            "Joueur",
+            "Bienvenue ${player.username}",
 
             style:
             TextStyle(
@@ -662,7 +685,9 @@ class HomeScreen extends StatelessWidget {
             "🪙",
           ),
 
+
           SizedBox(width:8),
+
 
           Text(
 
@@ -719,10 +744,13 @@ class HomeScreen extends StatelessWidget {
 
         children:[
 
+
           Text(
-              icon,
-              //fontSize:25
+
+            icon,
+
           ),
+
 
 
           Text(
@@ -738,6 +766,7 @@ class HomeScreen extends StatelessWidget {
             ),
 
           ),
+
 
 
           Text(
@@ -811,13 +840,19 @@ class HomeScreen extends StatelessWidget {
 
         children:[
 
+
           Icon(
+
               icon,
+
               color:Colors.orange
+
           ),
 
 
+
           const SizedBox(height:5),
+
 
 
           Text(
@@ -833,9 +868,11 @@ class HomeScreen extends StatelessWidget {
 
           )
 
+
         ],
 
       ),
+
 
     );
 

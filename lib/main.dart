@@ -3,6 +3,7 @@ import 'package:anagrgame/models/player_model.dart';
 import 'package:anagrgame/models/word_model.dart';
 import 'package:anagrgame/views/game_screen.dart';
 import 'package:anagrgame/views/home.dart';
+import 'package:anagrgame/views/user_name_screen.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter/services.dart';
@@ -27,7 +28,23 @@ Future<void> main() async {
   );
 
   await Hive.openBox<WordModel>("words_box");
-  await Hive.openBox<WordModel>("player_box");
+
+  await Hive.openBox<PlayerModel>("player_box");
+
+  final playerBox = Hive.box<PlayerModel>("player_box");
+
+
+  if(playerBox.isEmpty){
+    playerBox.add(
+    PlayerModel(
+        username: "",
+        score: 0,
+        coins: 0,
+        level: 1,
+        bestScore: 0
+    )
+    );
+  }
 
   await seedWordsIfEmpty();
 
@@ -42,6 +59,7 @@ class AnagGameApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final player = Hive.box<PlayerModel>("player_box").getAt(0)!;
 
     return MaterialApp(
 
@@ -52,7 +70,11 @@ class AnagGameApp extends StatelessWidget {
 
       theme:ThemeData.dark(),
 
-      home: HomeScreen(),
+
+
+      home: player.username.isEmpty
+            ? const UsernameScreen()
+            : const HomeScreen(),
 
       initialRoute:"/",
 

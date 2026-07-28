@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:anagrgame/services/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -23,51 +24,6 @@ class _GameScreenState extends State<GameScreen>
   static const Color success = Color(0xff2ECC71);
   static const Color danger = Color(0xffFF5252);
 
-  // ---------------------------------------------------------------------
-  // DONNÉES DU JEU (inchangées)
-  // ---------------------------------------------------------------------
- /* final List<Map<String, String>> levels = [
-    {
-      "letters": "POULE",
-      "answer": "LOUPE",
-      "definition": "Instrument optique grossissant utilisé pour observer de petits objets."
-    },
-    {
-      "letters": "AMIS",
-      "answer": "MAIS",
-      "definition": "Conjonction utilisée pour marquer une opposition ou une restriction."
-    },
-    {
-      "letters": "POTS",
-      "answer": "STOP",
-      "definition": "Panneau ou signal indiquant qu'il faut s'arrêter."
-    },
-    {
-      "letters": "OSER",
-      "answer": "ROSE",
-      "definition": "Fleur du rosier, souvent symbole de l'amour."
-    },
-    {
-      "letters": "CHIEN",
-      "answer": "NICHE",
-      "definition": "Petit abri destiné à un chien."
-    },
-    {
-      "letters": "IMAGE",
-      "answer": "MAGIE",
-      "definition": "Art ou pouvoir de produire des effets surnaturels ou d'illusion."
-    },
-    {
-      "letters": "MAISON",
-      "answer": "AIMONS",
-      "definition": "Première personne du pluriel du verbe aimer, au présent de l'indicatif."
-    },
-    {
-      "letters": "ANGE",
-      "answer": "NAGE",
-      "definition": "Action de se déplacer dans l'eau grâce à des mouvements du corps."
-    },
-  ];*/
 
   List<Map<String, String>> levels = [];
 
@@ -92,6 +48,8 @@ class _GameScreenState extends State<GameScreen>
   void initState() {
     super.initState();
     startTimer();
+    AudioService.playGameMusic();
+
     loadWords();
   }
 
@@ -123,6 +81,10 @@ class _GameScreenState extends State<GameScreen>
       levels = jsonData
           .map((word) => Map<String, String>.from(word))
           .toList();
+
+      // Mélange les mots aléatoirement
+      levels.shuffle();
+
     });
 
     startTimer();
@@ -414,6 +376,8 @@ class _GameScreenState extends State<GameScreen>
                       lives = 3;
                       timeLeft = 30;
                       selectedLetters.clear();
+                      levels.shuffle();
+
                     });
 
                     startTimer();
