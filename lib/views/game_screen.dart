@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:anagrgame/models/player_model.dart';
 import 'package:anagrgame/services/audio_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:hive/hive.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -23,6 +25,7 @@ class _GameScreenState extends State<GameScreen>
   static const Color cardColor = Color(0xff23232C);
   static const Color success = Color(0xff2ECC71);
   static const Color danger = Color(0xffFF5252);
+  final player = Hive.box<PlayerModel>("player_box",).getAt(0)!;
 
 
   List<Map<String, String>> levels = [];
@@ -31,6 +34,7 @@ class _GameScreenState extends State<GameScreen>
   int score = 0;
   int lives = 3;
   int timeLeft = 30;
+  int totalTime = 30; // durée totale du niveau en cours, utilisée pour la barre de progression
   Timer? timer;
 
   List<String> selectedLetters = [];
@@ -44,17 +48,48 @@ class _GameScreenState extends State<GameScreen>
   String get definition =>
       levels[level]["definition"] ?? "Définition non disponible.";
 
+  // ---------------------------------------------------------------------
+  // DURÉE SELON LA LONGUEUR DU MOT
+  //   3-4 lettres  -> 30 secondes
+  //   5-6 lettres  -> 90 secondes (1 min 30)
+  //   7+ lettres   -> 180 secondes (3 min)
+  // ---------------------------------------------------------------------
+  int get levelDuration {
+    final int len = answer.length;
+
+    if (len <= 4) {
+      return 30;
+    } else if (len <= 6) {
+      return 90;
+    } else {
+      return 180;
+    }
+  }
+
+  // Formate le temps restant : "45s" en dessous d'une minute,
+  // "1:30" / "3:00" à partir d'une minute.
+  String get formattedTimeLeft {
+    if (timeLeft < 60) {
+      return "${timeLeft} secondes";
+    }
+
+    final int minutes = timeLeft ~/ 60;
+    final int seconds = timeLeft % 60;
+    final String secondsStr = seconds.toString().padLeft(2, '0');
+
+    return "$minutes:$secondsStr secondes";
+  }
+
   @override
   void initState() {
     super.initState();
-    startTimer();
-    AudioService.playGameMusic();
+    //AudioService.playGameMusic();
 
     loadWords();
   }
 
   // ---------------------------------------------------------------------
-  // LOGIQUE DE JEU (inchangée)
+  // LOGIQUE DE JEU
   // ---------------------------------------------------------------------
   void startTimer() {
     timer?.cancel();
@@ -85,10 +120,14 @@ class _GameScreenState extends State<GameScreen>
       // Mélange les mots aléatoirement
       levels.shuffle();
 
+      // Adapte le temps disponible à la longueur du premier mot
+      totalTime = levelDuration;
+      timeLeft = totalTime;
     });
 
     startTimer();
   }
+
 
   void selectLetter(String letter) {
     if (selectedLetters.length >= answer.length) return;
@@ -102,6 +141,7 @@ class _GameScreenState extends State<GameScreen>
     checkAnswer();
   }
 
+
   void removeLetter() {
     if (selectedLetters.isNotEmpty) {
       setState(() {
@@ -109,6 +149,7 @@ class _GameScreenState extends State<GameScreen>
       });
     }
   }
+
 
   void checkAnswer() {
     String result = selectedLetters.join();
@@ -147,6 +188,7 @@ class _GameScreenState extends State<GameScreen>
 
     setState(() {
       shakeError = true;
+      selectedLetters.clear();
     });
 
     Future.delayed(const Duration(milliseconds: 550), () {
@@ -154,14 +196,17 @@ class _GameScreenState extends State<GameScreen>
 
       setState(() {
         shakeError = false;
-        selectedLetters.clear();
+
       });
 
-      if (lives <= 0) {
+
+
+      /*if (lives <= 0) {
         showGameOver();
-      } else {
-        showMessage("❌ Raté", "Réponse : $answer");
-      }
+      } else {*/
+      showMessage(
+          "❌ Raté", "Essaie encore !");
+      // }
     });
   }
 
@@ -177,14 +222,16 @@ class _GameScreenState extends State<GameScreen>
         level = 0;
       }
 
-      timeLeft = 30;
+      // Le temps s'adapte à la longueur du nouveau mot
+      totalTime = levelDuration;
+      timeLeft = totalTime;
     });
 
     startTimer();
   }
 
   // ---------------------------------------------------------------------
-  // DIALOGUES (design amélioré, comportement inchangé)
+  // DIALOGUES
   // ---------------------------------------------------------------------
   void showMessage(String title, String text, {String? wordDefinition}) {
     final bool isSuccess = title.contains("Bravo");
@@ -293,7 +340,12 @@ class _GameScreenState extends State<GameScreen>
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: nextLevel,
+                  onPressed: () {
+                    Navigator.pop(context);
+                    if(isSuccess){
+                      nextLevel();
+                    }
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: accent,
                     foregroundColor: Colors.black,
@@ -303,8 +355,10 @@ class _GameScreenState extends State<GameScreen>
                     ),
                     elevation: 0,
                   ),
-                  child: const Text(
-                    "CONTINUER",
+                  child: Text(
+                    isSuccess
+                        ? "CONTINUER"
+                        : "RÉESSAYER",
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       letterSpacing: .5,
@@ -319,8 +373,10 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
-  void showGameOver() {
+  void showGameOver() async{
     timer?.cancel();
+
+    await savePlayerScore();
 
     showDialog(
       context: context,
@@ -374,10 +430,12 @@ class _GameScreenState extends State<GameScreen>
                       level = 0;
                       score = 0;
                       lives = 3;
-                      timeLeft = 30;
                       selectedLetters.clear();
                       levels.shuffle();
 
+                      // Recalcule la durée pour le mot de départ
+                      totalTime = levelDuration;
+                      timeLeft = totalTime;
                     });
 
                     startTimer();
@@ -410,6 +468,23 @@ class _GameScreenState extends State<GameScreen>
   void hint() {
     showMessage("💡 Indice", "Le mot commence par : ${answer[0]}");
   }
+
+
+  Future<void>savePlayerScore() async{
+    final player = Hive.box<PlayerModel>("player_box").getAt(0);
+
+    if (player == null) return;
+
+    player.score = score;
+
+    if(score > player.bestScore){
+      player.bestScore = score;
+    }
+
+    await player.save();
+
+  }
+
 
   // ---------------------------------------------------------------------
   // UI
@@ -462,18 +537,25 @@ class _GameScreenState extends State<GameScreen>
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       _statChip(
-                        icon: Icons.flag_rounded,
-                        label: "Niveau ${level + 1}",
+                        // icon: Icons.flag_rounded,
+                        label: "🚩 Niveau ${level + 1}",
                         color: accent,
                       ),
+
                       _statChip(
-                        icon: Icons.star_rounded,
-                        label: "$score",
+                        // icon: Icons
+                          label: "🏆 ${player.bestScore}",
+                          color: Colors.green
+                      ),
+
+                      _statChip(
+                        // icon: Icons.star_rounded,
+                        label: "⭐ $score",
                         color: Colors.amber,
                       ),
                       _statChip(
-                        icon: Icons.favorite_rounded,
-                        label: "$lives",
+                        // icon: Icons.favorite_rounded,
+                        label: "❤️ $lives",
                         color: danger,
                       ),
                     ],
@@ -489,7 +571,7 @@ class _GameScreenState extends State<GameScreen>
                         color: Colors.white.withOpacity(.6), size: 18),
                     const SizedBox(width: 6),
                     Text(
-                      "$timeLeft s",
+                      formattedTimeLeft,
                       style: TextStyle(
                         color: Colors.white.withOpacity(.75),
                         fontSize: 14,
@@ -502,7 +584,7 @@ class _GameScreenState extends State<GameScreen>
                 ClipRRect(
                   borderRadius: BorderRadius.circular(20),
                   child: TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0, end: timeLeft / 30),
+                    tween: Tween(begin: 0, end: timeLeft / totalTime),
                     duration: const Duration(milliseconds: 400),
                     builder: (context, value, _) => LinearProgressIndicator(
                       value: value,
@@ -725,14 +807,14 @@ class _GameScreenState extends State<GameScreen>
   }
 
   Widget _statChip({
-    required IconData icon,
+    // required IconData icon,
     required String label,
     required Color color,
   }) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, color: color, size: 20),
+        // Icon(icon, color: color, size: 20),
         const SizedBox(width: 6),
         Text(
           label,

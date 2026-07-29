@@ -24,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
 
     // Musique de l'écran d'accueil
-    AudioService.playHomeMusic();
+   // AudioService.playHomeMusic();
 
   }
 
@@ -362,7 +362,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     "Meilleur Score",
 
-    "0",
+    "${player.bestScore ?? 0}",
 
     ),
 
@@ -381,7 +381,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     "Dernier Score",
 
-    "0",
+    "${player.score ?? 0}",
 
     ),
 
@@ -636,7 +636,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           Text(
 
-            "Bienvenue ${player.username}",
+            " ${player.username}",
 
             style:
             TextStyle(
